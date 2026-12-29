@@ -1,5 +1,7 @@
 # agentic-dev-stack
 
+[![CI](https://github.com/jaxver/agentic-dev-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/jaxver/agentic-dev-stack/actions/workflows/ci.yml)
+
 Umbrella manifest and architecture guide for a nine-repository, local-first agentic development stack. Each component owns one narrow stage of the software delivery loop—from compiler-accurate code navigation and headless agent supervision to requirement traceability, static anti-reward-hacking ratchets, formally modeled PR batching, and runner observability.
 
 Repositories evolve independently and stay decoupled: [`stack.json`](stack.json) is the single source of truth for names, lifecycle order, languages, licenses, and URLs, and [`scripts/clone-stack.sh`](scripts/clone-stack.sh) clones all (or a subset) of them on demand.
@@ -19,15 +21,15 @@ flowchart LR
     B -->|"queue, flake, & retry signals"| O
 ```
 
-1. **Navigate (`symbolgraph-mcp`)** — Coding agents query a local symbol graph over MCP stdio or CLI instead of grepping raw files. Optional Roslyn analysis supplies compiler-resolved C# callers, implementations, and dispatch paths.
-2. **Run (`pi-agent-ops`)** — Lightweight extensions and skills keep individual `pi` agent sessions disciplined with stream rules, detached job wake delivery, compaction routing, and bounded `/goal` loops.
-3. **Orchestrate (`orca-factory`)** — GitHub Issues move through a single-writer label state machine into overlap-aware Orca agent lanes with convergence checks and PR composition, keeping humans in charge of approvals.
-4. **Supervise (`orca-chief-of-staff`)** — A between-turns 90/9/1 daemon triages idle and stalled workers using a local OpenAI-compatible judge, escalates decisions through a durable outbox, and enforces hard blocks on irreversible actions.
-5. **Trace (`spec-kit-evidence`)** — Commit-pinned JUnit, TRX, and extra result artifacts are joined back to requirement IDs (`FR-###`, `SC-###`, `US<n>/AC<m>`) so stale passes never masquerade as current evidence.
-6. **Audit tests (`test-audit`)** — Zero-dependency static inspection flags missing assertions, mock-only checks, tautologies, and subsumed overlap in Python and C# tests, with optional offline mutation evidence.
-7. **Enforce (`agent-guardrails`)** — Fourteen anti-reward-hacking and shrink-only ratchet checks (plus a 14-rule Python/C# `ast-grep` pack) block weakened assertions, silent error swallowing, missing subprocess timeouts, and widening baselines.
-8. **Land (`gh-batch-merge`)** — Approved PRs batch through heavy-CI admission control, bisect-on-red isolation, tiered auto-merge, and merge-integrity stale-revert guards backed by three TLA+ models.
-9. **Observe (`ciDash`)** — A local Express + `node:sqlite` + React dashboard tracks runner utilization, queue versus execution time, retry waste, and optional SSH host metrics, feeding operational signal back into planning and orchestration.
+1. **Navigate ([`symbolgraph-mcp`](https://github.com/jaxver/symbolgraph-mcp))** — Coding agents query a local symbol graph over MCP stdio or CLI instead of grepping raw files. Optional Roslyn analysis supplies compiler-resolved C# callers, implementations, and dispatch paths.
+2. **Run ([`pi-agent-ops`](https://github.com/jaxver/pi-agent-ops))** — Lightweight extensions and skills keep individual `pi` agent sessions disciplined with stream rules, detached job wake delivery, compaction routing, and bounded `/goal` loops.
+3. **Orchestrate ([`orca-factory`](https://github.com/jaxver/orca-factory))** — GitHub Issues move through a single-writer label state machine into overlap-aware Orca agent lanes with convergence checks and PR composition, keeping humans in charge of approvals.
+4. **Supervise ([`orca-chief-of-staff`](https://github.com/jaxver/orca-chief-of-staff))** — A between-turns 90/9/1 daemon triages idle and stalled workers using a local OpenAI-compatible judge, escalates decisions through a durable outbox, and enforces hard blocks on irreversible actions.
+5. **Trace ([`spec-kit-evidence`](https://github.com/jaxver/spec-kit-evidence))** — Commit-pinned JUnit, TRX, and extra result artifacts are joined back to requirement IDs (`FR-###`, `SC-###`, `US<n>/AC<m>`) so stale passes never masquerade as current evidence.
+6. **Audit tests ([`test-audit`](https://github.com/jaxver/test-audit))** — Zero-dependency static inspection flags missing assertions, mock-only checks, tautologies, and subsumed overlap in Python and C# tests, with optional offline mutation evidence.
+7. **Enforce ([`agent-guardrails`](https://github.com/jaxver/agent-guardrails))** — Fourteen anti-reward-hacking and shrink-only ratchet checks (plus a 14-rule Python/C# [`ast-grep`](https://github.com/ast-grep/ast-grep) pack) block weakened assertions, silent error swallowing, missing subprocess timeouts, and widening baselines.
+8. **Land ([`gh-batch-merge`](https://github.com/jaxver/gh-batch-merge))** — Approved PRs batch through heavy-CI admission control, bisect-on-red isolation, tiered auto-merge, and merge-integrity stale-revert guards backed by three TLA+ models.
+9. **Observe ([`ciDash`](https://github.com/jaxver/ciDash))** — A local Express + `node:sqlite` + React dashboard tracks runner utilization, queue versus execution time, retry waste, and optional SSH host metrics, feeding operational signal back into planning and orchestration.
 
 ## Stack Components
 
@@ -38,8 +40,8 @@ flowchart LR
 | [orca-factory](https://github.com/jaxver/orca-factory) | Orchestrate | Python 3.11+ / TLA+ | Label-driven factory for GitHub Issues and Orca lanes; single-writer `labels.transition()` state machine; overlap-aware scheduling; convergence checks; TLA+ model `FactoryIssueLifecycle.tla` (9 scenarios, 3 real defects caught); pure stdlib runtime; never auto-merges PRs. |
 | [orca-chief-of-staff](https://github.com/jaxver/orca-chief-of-staff) | Supervise | Python 3.11+ | 90/9/1 triage daemon (`orca-cos`) with local OpenAI-compatible judge; fail-closed `shadow` default; two-runtime separation (`orca_bin` vs `hub_bin`); persist-before-act SQLite outbox; canary outage probes; optional MCP bridge, native Pi question socket, `orca.work_completed` outcomes, and `github.pr_mention` intake. |
 | [spec-kit-evidence](https://github.com/jaxver/spec-kit-evidence) | Trace | Python 3.11+ | Spec Kit extension (4 `/speckit.evidence.*` commands, 3 hooks) + `spec-evidence` CLI; commit-pinned states (`UNMAPPED`, `LINKED`, `PASSED`, `FAILED`, `BLOCKED`, `STALE`) across JUnit XML, TRX, and `extra-results.yaml`; no coverage inference. |
-| [test-audit](https://github.com/jaxver/test-audit) | Audit tests | Python 3.11+ | Static checker for Python (AST) and C# (lexer) tests with zero runtime dependencies; shrink-only `.test-audit-baseline.json` baseline; advisory categories (`no-outcome`, `weak-assertion`, `overlap`, `property-candidate`, `mock-hygiene`, `timing`); optional offline mutation evidence (`test-audit-evidence/1`, `fermut`, `Stryker.NET`, `cargo-mutants`). |
-| [agent-guardrails](https://github.com/jaxver/agent-guardrails) | Enforce | Python 3.11+ | 14 anti-reward-hacking & shrink-only ratchet checks (`assert-weakening`, `repair-commit-assertions`, `baseline-growth`, `fix-has-test`, `timing-guards`, `guarded-noqa`, `type-ignores`, `csharp-pragmas`, `swallowed-errors`, `subprocess-timeout`, `docstrings`, `structural-clones`, `ast-grep`, `workflow-gates`); bundled 14-rule Python/C# `ast-grep` pack; non-vacuous zero-scan failures. |
+| [test-audit](https://github.com/jaxver/test-audit) | Audit tests | Python 3.11+ | Static checker for Python (AST) and C# (lexer) tests with zero runtime dependencies; shrink-only `.test-audit-baseline.json` baseline; advisory categories (`no-outcome`, `weak-assertion`, `overlap`, `property-candidate`, `mock-hygiene`, `timing`); optional offline mutation evidence (`test-audit-evidence/1`, [`fermut`](https://pypi.org/project/fermut/), [`Stryker.NET`](https://github.com/stryker-mutator/stryker-net), [`cargo-mutants`](https://github.com/sourcefrog/cargo-mutants)). |
+| [agent-guardrails](https://github.com/jaxver/agent-guardrails) | Enforce | Python 3.11+ | 14 anti-reward-hacking & shrink-only ratchet checks (`assert-weakening`, `repair-commit-assertions`, `baseline-growth`, `fix-has-test`, `timing-guards`, `guarded-noqa`, `type-ignores`, `csharp-pragmas`, `swallowed-errors`, `subprocess-timeout`, `docstrings`, `structural-clones`, `ast-grep`, `workflow-gates`); bundled 14-rule Python/C# [`ast-grep`](https://github.com/ast-grep/ast-grep) pack; non-vacuous zero-scan failures. |
 | [gh-batch-merge](https://github.com/jaxver/gh-batch-merge) | Land | Python 3.11+ / TLA+ | Standalone PR batching CLI (`gh-batch-merge`) with bisect-on-red, tiered auto-merge, heavy-CI admission control, merge-integrity stale-revert guard, and 3 TLA+ formal models (`user-batch-and-pr-stage`, `ci-merge-batch-and-dedupe`, `review-and-admission`). |
 | [ciDash](https://github.com/jaxver/ciDash) | Observe | TypeScript / JavaScript (Node >= 22.13, React) | Self-hosted dashboard for self-hosted GitHub Actions runners (42 tests); fact-table SQLite history bisecting past GitHub's 1000-result cap; job-derived durations and branch-attributed PRs; optional read-only SSH probes (`docker stats` / PowerShell); Prometheus `GET /metrics`. |
 
@@ -60,15 +62,15 @@ Use [`skills/agentic-dev-stack/SKILL.md`](skills/agentic-dev-stack/SKILL.md) as 
 
 | Trigger | Tool | Playbook |
 | --- | --- | --- |
-| Navigating code, callers, implementations, blast radius, or related tests | `symbolgraph-mcp` | — |
-| Keeping a single `pi` session bounded & clean | `pi-agent-ops` | [`parallel-fleet.md`](skills/agentic-dev-stack/playbooks/parallel-fleet.md) |
-| Running issue-to-PR factory lanes | `orca-factory` | [`parallel-fleet.md`](skills/agentic-dev-stack/playbooks/parallel-fleet.md) |
-| Supervising idle/stalled workers & escalations | `orca-chief-of-staff` | [`parallel-fleet.md`](skills/agentic-dev-stack/playbooks/parallel-fleet.md) |
-| Pinning test evidence to requirement IDs | `spec-kit-evidence` | [`verify-and-guard.md`](skills/agentic-dev-stack/playbooks/verify-and-guard.md) |
-| Auditing weak/mock-only tests | `test-audit` | [`verify-and-guard.md`](skills/agentic-dev-stack/playbooks/verify-and-guard.md) |
-| Blocking weakened asserts, suppressions, missing timeouts, or bad CI gates | `agent-guardrails` | [`verify-and-guard.md`](skills/agentic-dev-stack/playbooks/verify-and-guard.md) |
-| Batching & landing parallel PRs safely | `gh-batch-merge` | [`batch-and-land.md`](skills/agentic-dev-stack/playbooks/batch-and-land.md) |
-| Inspecting runner utilization, queue time, and retries | `ciDash` | [`batch-and-land.md`](skills/agentic-dev-stack/playbooks/batch-and-land.md) |
+| Navigating code, callers, implementations, blast radius, or related tests | [`symbolgraph-mcp`](https://github.com/jaxver/symbolgraph-mcp) | — |
+| Keeping a single `pi` session bounded & clean | [`pi-agent-ops`](https://github.com/jaxver/pi-agent-ops) | [`parallel-fleet.md`](skills/agentic-dev-stack/playbooks/parallel-fleet.md) |
+| Running issue-to-PR factory lanes | [`orca-factory`](https://github.com/jaxver/orca-factory) | [`parallel-fleet.md`](skills/agentic-dev-stack/playbooks/parallel-fleet.md) |
+| Supervising idle/stalled workers & escalations | [`orca-chief-of-staff`](https://github.com/jaxver/orca-chief-of-staff) | [`parallel-fleet.md`](skills/agentic-dev-stack/playbooks/parallel-fleet.md) |
+| Pinning test evidence to requirement IDs | [`spec-kit-evidence`](https://github.com/jaxver/spec-kit-evidence) | [`verify-and-guard.md`](skills/agentic-dev-stack/playbooks/verify-and-guard.md) |
+| Auditing weak/mock-only tests | [`test-audit`](https://github.com/jaxver/test-audit) | [`verify-and-guard.md`](skills/agentic-dev-stack/playbooks/verify-and-guard.md) |
+| Blocking weakened asserts, suppressions, missing timeouts, or bad CI gates | [`agent-guardrails`](https://github.com/jaxver/agent-guardrails) | [`verify-and-guard.md`](skills/agentic-dev-stack/playbooks/verify-and-guard.md) |
+| Batching & landing parallel PRs safely | [`gh-batch-merge`](https://github.com/jaxver/gh-batch-merge) | [`batch-and-land.md`](skills/agentic-dev-stack/playbooks/batch-and-land.md) |
+| Inspecting runner utilization, queue time, and retries | [`ciDash`](https://github.com/jaxver/ciDash) | [`batch-and-land.md`](skills/agentic-dev-stack/playbooks/batch-and-land.md) |
 
 ## Quickstart
 
@@ -127,13 +129,14 @@ uvx reuse lint
 
 ## Credits & Inspirations
 
-- **TokenSave** (`tokensave-core`) — vendored indexing, parsing, and storage engine behind `symbolgraph-mcp`.
+- **[TokenSave](https://github.com/tokensave-dev/tokensave-core)** (`tokensave-core`) — vendored indexing, parsing, and storage engine behind `symbolgraph-mcp`.
 - **Lauren Tan (`@poteto`)** — [`pstack`](https://github.com/cursor/plugins/tree/main/pstack), inspiration for the trigger-routed `SKILL.md` + `worker.md` + `playbooks/` + cross-harness plugin manifest layout.
-- **Matt Pocock** — `software-factory` vocabulary/method (`orca-factory`) and dual-track 90/9/1 Chief of Staff pattern (`orca-chief-of-staff`).
-- **Igor Warzocha (`howaboua`)** — `howaboua-agent-stuff`, inspiration for the optional MCP-to-Dot bridge in `orca-chief-of-staff`.
+- **[Matt Pocock](https://github.com/mattpocock/skills)** — [`software-factory`](https://github.com/mattpocock/skills) vocabulary/method (`orca-factory`) and dual-track 90/9/1 Chief of Staff pattern (`orca-chief-of-staff`).
+- **[Igor Warzocha (`howaboua`)](https://github.com/IgorWarzocha/howaboua-agent-stuff)** — `howaboua-agent-stuff`, inspiration for the optional MCP-to-Dot bridge in `orca-chief-of-staff`.
 - **Orca** — worktree, terminal, and worker runtime used by `orca-factory` and `orca-chief-of-staff`.
-- **Pi** — coding agent runtime and ecosystem targeted by `pi-agent-ops` (including inspirations from `fl4p/pi-extensions`, Oh My Pi, and `pi-goal`).
-- **Spec Kit** (`github/spec-kit`) — specification workflow extended by `spec-kit-evidence`.
+- **[Pi](https://pi.dev)** — coding agent runtime and ecosystem targeted by `pi-agent-ops` (including inspirations from [`fl4p/pi-extensions`](https://github.com/fl4p/pi-extensions), [Oh My Pi](https://github.com/can1357/oh-my-pi), and [`pi-goal`](https://github.com/Michaelliv/pi-goal)).
+- **[Spec Kit](https://github.com/github/spec-kit)** (`github/spec-kit`) — specification workflow extended by `spec-kit-evidence`.
+- **Static & mutation tooling** — [`ast-grep`](https://github.com/ast-grep/ast-grep), [`Stryker.NET`](https://github.com/stryker-mutator/stryker-net), [`fermut`](https://pypi.org/project/fermut/), and [`cargo-mutants`](https://github.com/sourcefrog/cargo-mutants) used by `agent-guardrails` and `test-audit`.
 
 ## License
 

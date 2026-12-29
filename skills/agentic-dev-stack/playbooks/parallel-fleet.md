@@ -1,6 +1,6 @@
 # Playbook: Parallel Fleet
 
-Use this workflow when running concurrent coding agents across issues or worktrees with `pi-agent-ops`, `orca-factory`, and `orca-chief-of-staff`.
+Use this workflow when running concurrent coding agents across issues or worktrees with [`pi-agent-ops`](https://github.com/jaxver/pi-agent-ops), [`orca-factory`](https://github.com/jaxver/orca-factory), and [`orca-chief-of-staff`](https://github.com/jaxver/orca-chief-of-staff).
 
 ## Per-Lane Discipline (`pi-agent-ops`)
 

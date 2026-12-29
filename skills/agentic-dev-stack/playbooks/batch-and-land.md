@@ -1,6 +1,6 @@
 # Playbook: Batch and Land
 
-Use this workflow to land approved parallel PRs safely with `gh-batch-merge` and diagnose runner bottlenecks or flakes with `ciDash`.
+Use this workflow to land approved parallel PRs safely with [`gh-batch-merge`](https://github.com/jaxver/gh-batch-merge) and diagnose runner bottlenecks or flakes with [`ciDash`](https://github.com/jaxver/ciDash).
 
 ## Landing Batches (`gh-batch-merge`)
 

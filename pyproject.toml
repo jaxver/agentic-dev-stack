@@ -8,6 +8,11 @@ license-files = ["LICENSE", "LICENSES/MIT.txt"]
 requires-python = ">=3.11"
 authors = [{ name = "jaxver" }]
 
+[project.urls]
+Homepage = "https://github.com/jaxver/agentic-dev-stack"
+Repository = "https://github.com/jaxver/agentic-dev-stack"
+Issues = "https://github.com/jaxver/agentic-dev-stack/issues"
+
 [project.optional-dependencies]
 test = ["pytest>=8"]
 

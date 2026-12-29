@@ -3,7 +3,7 @@
 Read this file first before modifying code or running commands.
 
 - **Goal and scope:** Restate the task in one sentence and pick the smallest change that solves it. Leave unrelated code, formatting, and configs alone.
-- **Navigate structurally first:** When `symbolgraph-mcp` is available, query `code_context`, `code_find`, `code_relationships`, `code_impact`, and `code_tests` before falling back to raw grep.
+- **Navigate structurally first:** When [`symbolgraph-mcp`](https://github.com/jaxver/symbolgraph-mcp) is available, query `code_context`, `code_find`, `code_relationships`, `code_impact`, and `code_tests` before falling back to raw grep.
 - **Respect resolution labels:** Treat compiler-resolved relationships separately from syntax-only or ambiguous matches; do not guess across unresolved edges.
 - **Verify against reality:** Run the narrowest relevant real command, test suite, or artifact check on the current revision. Do not cite stale output or inferred coverage.
 - **Protect the checks:**
