@@ -1,0 +1,107 @@
+{
+  "name": "agentic-dev-stack",
+  "description": "Local-first nine-repository agentic development stack: navigate, run, orchestrate, supervise, trace, audit tests, enforce guardrails, land PR batches, and observe CI.",
+  "owner": "jaxver",
+  "license": "MIT",
+  "repos": [
+    {
+      "order": 1,
+      "name": "symbolgraph-mcp",
+      "stage": "Navigate",
+      "language": "Rust / C# (.NET 10)",
+      "license": "MIT",
+      "url": "https://github.com/jaxver/symbolgraph-mcp",
+      "summary": "Local-first symbol graph code retrieval over MCP (stdio) and CLI with 6 tools, immutable generations, and an optional Roslyn worker for compiler-resolved C# relationships and dispatch.",
+      "install": "cargo build --release",
+      "entry": "symbolgraph"
+    },
+    {
+      "order": 2,
+      "name": "pi-agent-ops",
+      "stage": "Run",
+      "language": "TypeScript (Node >= 22.6)",
+      "license": "MIT",
+      "url": "https://github.com/jaxver/pi-agent-ops",
+      "summary": "Five extensions and skills for the pi coding agent: pi-ttsr stream rules, pi-bg-jobs detached monitors, pi-compaction-router, pi-goal-loop, and pi-engineering-skills.",
+      "install": "pi install ./packages/<pkg>",
+      "entry": "packages/"
+    },
+    {
+      "order": 3,
+      "name": "orca-factory",
+      "stage": "Orchestrate",
+      "language": "Python 3.11+ / TLA+",
+      "license": "MIT",
+      "url": "https://github.com/jaxver/orca-factory",
+      "summary": "Label-driven software factory orchestrator for GitHub Issues and Orca agent lanes with overlap-aware scheduling, convergence checks, and a TLA+ formally verified issue lifecycle.",
+      "install": "pip install -e \".[test]\"",
+      "entry": "python3 -m orca_factory.tick"
+    },
+    {
+      "order": 4,
+      "name": "orca-chief-of-staff",
+      "stage": "Supervise",
+      "language": "Python 3.11+",
+      "license": "MIT",
+      "url": "https://github.com/jaxver/orca-chief-of-staff",
+      "summary": "Between-turns 90/9/1 triage daemon for Orca worktrees with two-runtime safety, fail-closed shadow mode, persist-before-act SQLite outbox, canary outage probes, and optional MCP bridge.",
+      "install": "pip install -e .",
+      "entry": "orca-cos"
+    },
+    {
+      "order": 5,
+      "name": "spec-kit-evidence",
+      "stage": "Trace",
+      "language": "Python 3.11+",
+      "license": "MIT",
+      "url": "https://github.com/jaxver/spec-kit-evidence",
+      "summary": "Spec Kit extension and standalone CLI reporting commit-pinned requirement-to-evidence traceability across JUnit XML, TRX, and extra-results.yaml without coverage inference.",
+      "install": "pip install pytest . && specify extension add --dev .",
+      "entry": "spec-evidence"
+    },
+    {
+      "order": 6,
+      "name": "test-audit",
+      "stage": "Audit tests",
+      "language": "Python 3.11+",
+      "license": "MIT",
+      "url": "https://github.com/jaxver/test-audit",
+      "summary": "Zero-dependency static checker for Python (AST) and C# (lexer) tests with a shrink-only baseline, advisory review findings, and optional offline mutation evidence ingestion.",
+      "install": "pip install .",
+      "entry": "test-audit"
+    },
+    {
+      "order": 7,
+      "name": "agent-guardrails",
+      "stage": "Enforce",
+      "language": "Python 3.11+",
+      "license": "MIT",
+      "url": "https://github.com/jaxver/agent-guardrails",
+      "summary": "Fourteen anti-reward-hacking and shrink-only ratchet checks (plus a bundled 14-rule Python/C# ast-grep pack) with agent-readable failure output and non-vacuous zero-scan failures.",
+      "install": "pip install -e \".[test]\"",
+      "entry": "agent-guardrails"
+    },
+    {
+      "order": 8,
+      "name": "gh-batch-merge",
+      "stage": "Land",
+      "language": "Python 3.11+ / TLA+",
+      "license": "MIT",
+      "url": "https://github.com/jaxver/gh-batch-merge",
+      "summary": "Standalone PR batching CLI with bisect-on-red, tiered auto-merge, heavy-CI admission control, merge-integrity stale-revert guard, and 3 TLA+ formal models.",
+      "install": "pip install -e .",
+      "entry": "gh-batch-merge"
+    },
+    {
+      "order": 9,
+      "name": "ciDash",
+      "stage": "Observe",
+      "language": "TypeScript / JavaScript (Node >= 22.13, React)",
+      "license": "MIT",
+      "url": "https://github.com/jaxver/ciDash",
+      "summary": "Self-hosted dashboard for self-hosted GitHub Actions runners using Express, node:sqlite, and React with job-derived timings, branch-attributed PRs, optional SSH probes, and Prometheus /metrics.",
+      "install": "npm install && npm run build",
+      "entry": "npm start"
+    }
+  ]
+}

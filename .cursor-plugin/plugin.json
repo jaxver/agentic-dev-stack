@@ -1,0 +1,11 @@
+{
+  "name": "agentic-dev-stack",
+  "version": "0.1.0",
+  "description": "Local-first nine-repository agentic development stack: navigate, run, orchestrate, supervise, trace, audit tests, enforce guardrails, land PR batches, and observe CI.",
+  "author": {
+    "name": "jaxver"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/jaxver/agentic-dev-stack",
+  "skills": "./skills"
+}

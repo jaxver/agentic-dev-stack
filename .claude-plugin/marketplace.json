@@ -1,0 +1,13 @@
+{
+  "name": "agentic-dev-stack",
+  "owner": {
+    "name": "jaxver"
+  },
+  "plugins": [
+    {
+      "name": "agentic-dev-stack",
+      "source": "./",
+      "description": "Local-first nine-repository agentic development stack: navigate, run, orchestrate, supervise, trace, audit tests, enforce guardrails, land PR batches, and observe CI."
+    }
+  ]
+}
